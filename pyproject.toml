@@ -1,0 +1,17 @@
+[project]
+name = "snowbench"
+version = "0.1.0"
+description = "Public-domain mountain snowfall forecast benchmark (USDA NRCS SNOTEL + NOAA/NCEP NBM & HRRR)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+]
+
+[project.optional-dependencies]
+noaa = [
+  "eccodes>=2.38",
+  "eccodeslib>=2.38",
+]
