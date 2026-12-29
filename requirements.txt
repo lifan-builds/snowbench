@@ -1,5 +1,0 @@
-numpy>=1.26
-pandas>=2.1
-# Optional (required only for live GRIB2 fetching in snowbench/noaa.py):
-# eccodes>=2.38
-# eccodeslib>=2.38

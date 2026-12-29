@@ -1,26 +1,31 @@
-"""SnowBench-GT v0.1: turn raw USDA NRCS SNOTEL hourly sensors into QC'd snowfall truth.
+"""SnowBench-GT v0.1: turn raw SNOTEL hourly sensors into QC'd 24/48/72 h snowfall truth.
 
-Inputs are raw hourly AWDB series (SNWD ultrasonic depth in, WTEQ pillow SWE in,
-TOBS air temp degF, PREC accumulated precip in) in station standard time.
+Inputs are the raw hourly AWDB series (SNWD ultrasonic depth in, WTEQ pillow SWE in,
+TOBS air temp degF, PREC accumulated precip in) in station *standard* time.
 
-Window convention: a window starting on D covers D 13:00Z -> (D + hours) 13:00Z
-(05:00 PST, the standard western US morning snow-report boundary).
+Window convention: a window "starting on D" covers D 13:00Z -> (D + hours) 13:00Z
+(05:00 PST / synoptic 12:00Z-13:00Z morning boundary), aligning directly with
+public federal NOAA/NCEP synoptic forecast windows.
 
-Five pure-function stages:
+The standard has five stages; every stage is a pure function so it can be unit tested.
+
 1. Range gate      physically impossible values -> NaN
-2. Despike         Hampel filter (+-3 h, 4 sigma-MAD, 1 in floor)
-3. Boundary sample median of >=3 valid readings within +-2 h of each 6-hour boundary,
-                   requiring depth AND SWE (missing readings are never treated as zero)
-4. Mass gate       per 6 h step: new snow = min(depth gain, 26 x SWE gain), and zero if
-                   pillow SWE gained < 0.02 in
-5. Window flags    hard flags (missing_boundary, depth_without_swe, slr_implausible) set
-                   qc_ok=False and must be left unscored (never imputed)
+2. Despike         Hampel filter (+-3 h, 4 sigma-MAD, 1 in floor) removes ultrasonic echo
+                   spikes and single-hour pillow glitches
+3. Boundary sample median of >=3 valid readings within +-2 h of each 6-hourly boundary,
+                   requiring depth AND SWE (a missing reading is never treated as zero)
+4. Mass gate       per 6 h step: new snow = min(depth gain, 26 x SWE gain), and zero if the
+                   pillow gained < 0.02 in. Depth gain without mass is wind drift / sensor
+                   creep / settling noise, not snowfall.
+5. Window flags    implausible implied SLR, depth-without-SWE, SWE-without-depth (rain on
+                   snow), melt loss, coverage. Windows with any hard flag are qc_ok=False and
+                   must be left unscored (never imputed).
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import json
+from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
@@ -43,6 +48,7 @@ def load_raw(path: str, tz_hours: float) -> pd.DataFrame:
         rows = el["values"]
         idx = pd.to_datetime([r.get("dateTime") or r["date"] for r in rows])
         s = pd.Series([r.get("value") for r in rows], index=idx, dtype="float64")
+        # Station standard time -> UTC. dataTimeZone is the offset in hours (e.g. -8).
         s.index = s.index - pd.Timedelta(hours=tz_hours)
         cols[code] = s[~s.index.duplicated(keep="first")]
     df = pd.DataFrame(cols).sort_index()
@@ -59,7 +65,7 @@ def range_gate(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def hampel(s: pd.Series, k: int = 3, nsig: float = 4.0, floor: float = 1.0) -> pd.Series:
-    """Replace isolated outliers by NaN using a centered (2k+1)-hour Hampel filter."""
+    """Replace isolated outliers by NaN. Window is 2k+1 hours, centred."""
     w = 2 * k + 1
     med = s.rolling(w, center=True, min_periods=k + 1).median()
     mad = (s - med).abs().rolling(w, center=True, min_periods=k + 1).median()
@@ -69,7 +75,7 @@ def hampel(s: pd.Series, k: int = 3, nsig: float = 4.0, floor: float = 1.0) -> p
 
 
 def clean_hourly(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
-    """Stages 1-2: range gate + Hampel despike."""
+    """Stages 1-2. Returns the cleaned frame and a per-hour spike-removal count."""
     g = range_gate(df)
     out = g.copy()
     out["snwd"] = hampel(g["snwd"], floor=1.0)
@@ -106,8 +112,8 @@ class Window:
         return not (set(self.flags) & HARD_FLAGS)
 
 
-def score_window(df: pd.DataFrame, spikes: pd.Series, end: pd.Timestamp, hours: int) -> Window:
-    """Stages 3-5 for one window ending at `end`."""
+def score_window(df: pd.DataFrame, spikes: pd.Series, end: pd.Timestamp, hours: int) -> Window | None:
+    """Stages 3-5 for one window ending at `end`. None when boundary data are missing."""
     steps = hours // STEP_H
     pts = boundary_samples(df, end, steps)
     if pts is None:
@@ -126,6 +132,7 @@ def score_window(df: pd.DataFrame, spikes: pd.Series, end: pd.Timestamp, hours: 
     start = end - pd.Timedelta(hours=hours)
     if spikes.loc[start:end].sum() > 0:
         flags.append("spike_removed")
+    # Depth rose a lot but the pillow saw almost no mass: drift, creep or pillow bridging.
     gross_depth = sum(max(0.0, pts[k][0] - pts[k + 1][0]) for k in range(steps))
     if gross_depth >= 4.0 * hours / 24 and swe < 0.06 * hours / 24:
         flags.append("depth_without_swe")
@@ -143,19 +150,23 @@ def score_window(df: pd.DataFrame, spikes: pd.Series, end: pd.Timestamp, hours: 
     return Window(round(snow, 2), round(swe, 2), round(naive, 2), flags)
 
 
-def build_station_truth(df_raw: pd.DataFrame, first_day: str, last_day: str) -> pd.DataFrame:
+def build_station_truth(
+    df_raw: pd.DataFrame,
+    first_day: str,
+    last_day: str,
+    boundary_hour: int = 13,
+) -> pd.DataFrame:
     """All 24/48/72 h windows (one per day) for one station."""
     df, spikes = clean_hourly(df_raw)
     rows = []
     for d in pd.date_range(first_day, last_day, freq="D"):
         for hours in (24, 48, 72):
-            end = d + pd.Timedelta(hours=13 + hours)
+            end = d + pd.Timedelta(hours=boundary_hour + hours)
             if end > df.index[-1] - pd.Timedelta(hours=3):
                 continue
             win = score_window(df, spikes, end, hours)
-            start = d + pd.Timedelta(hours=13)
+            start = d + pd.Timedelta(hours=boundary_hour)
             t = df.loc[start:end, "tobs"]
-            snwd_slice = df["snwd"].loc[end - pd.Timedelta(hours=1) : end].dropna()
             rows.append(
                 dict(
                     window_start=d.strftime("%Y-%m-%d"),
@@ -164,7 +175,7 @@ def build_station_truth(df_raw: pd.DataFrame, first_day: str, last_day: str) -> 
                     swe_gain_in=win.swe_gain_in,
                     naive_net_depth_in=win.naive_net_in,
                     tobs_mean_f=round(float(t.mean()), 1) if t.notna().sum() >= hours // 2 else np.nan,
-                    snwd_end_in=float(snwd_slice.median()) if len(snwd_slice) else np.nan,
+                    snwd_end_in=float(df["snwd"].loc[end - pd.Timedelta(hours=1) : end].median()),
                     qc_ok=win.qc_ok,
                     qc_flags="|".join(win.flags),
                 )

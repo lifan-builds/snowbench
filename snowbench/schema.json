@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lifan-builds/snowbench/schema/0.3/schema.json",
+  "title": "SnowBench v0.3 public-domain forecast verification row",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "station_id",
+    "window_start",
+    "window_hours",
+    "target_end",
+    "source",
+    "observed_snow_in",
+    "qc_ok"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "snowbench-0.3"
+    },
+    "station_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "station_triplet": {
+      "type": ["string", "null"]
+    },
+    "station_name": {
+      "type": ["string", "null"]
+    },
+    "network": {
+      "type": "string",
+      "minLength": 1
+    },
+    "country": {
+      "type": "string",
+      "minLength": 2
+    },
+    "region": {
+      "type": ["string", "null"]
+    },
+    "latitude": {
+      "type": ["number", "null"]
+    },
+    "longitude": {
+      "type": ["number", "null"]
+    },
+    "elevation_m": {
+      "type": ["number", "null"]
+    },
+    "window_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "window_hours": {
+      "enum": [24, 48, 72]
+    },
+    "init_time": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "lead_days": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "target_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "forecast_coverage": {
+      "type": "string"
+    },
+    "coverage_fraction": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "source": {
+      "type": "object",
+      "required": ["observation", "forecast", "license"],
+      "properties": {
+        "observation": { "type": "string" },
+        "forecast": { "type": "string" },
+        "license": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "observed_snow_in": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "observed_swe_gain_in": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "observed_temp_f": {
+      "type": ["number", "null"]
+    },
+    "predicted_nbm_in": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "predicted_hrrr_in": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "predicted_dyn_hrrr_in": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "predicted_gefs_mean_in": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "predicted_gefs_p50_in": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "gefs_p10_in": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "gefs_p90_in": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "gefs_spread_in": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "gefs_iqr_in": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "gefs_prob_ge3": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "gefs_prob_ge6": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "gefs_qpf_in": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "gefs_temp_c": {
+      "type": ["number", "null"]
+    },
+    "quality_tier": {
+      "enum": ["gold", "silver", "bronze"]
+    },
+    "qc_ok": {
+      "type": "boolean"
+    },
+    "qc_flags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "provenance": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

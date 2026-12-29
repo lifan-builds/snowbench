@@ -1,17 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "snowbench"
-version = "0.1.0"
-description = "Public-domain mountain snowfall forecast benchmark (USDA NRCS SNOTEL + NOAA/NCEP NBM & HRRR)"
+version = "0.3.0"
+description = "Open, leak-free mountain snowfall forecast benchmark built on 100% US Public Domain USDA SNOTEL, NOAA AWS S3 NBM/HRRR, and Dynamical.org GEFS 31-member Zarr v3 archives."
 readme = "README.md"
-license = { text = "MIT" }
+license = {text = "MIT"}
 requires-python = ">=3.11"
 dependencies = [
-  "numpy>=1.26",
-  "pandas>=2.1",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "aiohttp>=3.9",
+    "zstandard>=0.22",
 ]
 
 [project.optional-dependencies]
-noaa = [
-  "eccodes>=2.38",
-  "eccodeslib>=2.38",
-]
+grib = ["eccodes>=2.35"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+snowbench = "snowbench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["snowbench*"]
+
+[tool.setuptools.package-data]
+snowbench = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

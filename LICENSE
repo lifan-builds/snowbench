@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 CloseSnow Contributors
+Copyright (c) 2026 CloseSnow / Lifan Builds
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,18 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+DATA LICENSE NOTICE (US PUBLIC DOMAIN / CC0 1.0)
+
+All benchmark metadata, station catalogs, sample slices, and leaderboard
+outputs redistributed in this repository are derived exclusively from
+United States federal government public-domain sources (17 U.S.C. § 105):
+  1. USDA Natural Resources Conservation Service (NRCS) AWDB SNOTEL
+  2. NOAA / National Weather Service (NCEP) Open Data Dissemination (NBM, HRRR)
+  3. NOAA / NCEP GEFS 31-member & HRRR Zarr v3 archives processed by dynamical.org
+
+Any original dataset curation structure, schema, and summary tables contributed
+by the SnowBench authors are dedicated to the public domain under CC0 1.0
+Universal (https://creativecommons.org/publicdomain/zero/1.0/).

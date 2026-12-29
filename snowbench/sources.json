@@ -1,0 +1,58 @@
+{
+  "schema_version": "snowbench-sources-0.3-public-domain",
+  "bundle_policy": "Strictly 100% US Public Domain / CC0 redistributable federal meteorological and snow telemetry sources. No commercial, rate-limited non-commercial, or restricted regional telemetry sources are included.",
+  "sources": [
+    {
+      "id": "nrcs-awdb-snotel",
+      "publisher": "USDA Natural Resources Conservation Service (NRCS)",
+      "role": "ground_truth",
+      "data": [
+        "SNWD (ultrasonic snow depth, inches)",
+        "WTEQ (snow pillow SWE, inches)",
+        "TOBS (air temperature, degF)",
+        "PREC (accumulated precipitation, inches)"
+      ],
+      "url": "https://wcc.sc.egov.usda.gov/awdbRestApi/",
+      "license": "US Public Domain (17 U.S.C. 105)",
+      "redistributable": true,
+      "api_quota": "Zero-quota public federal REST API",
+      "attribution": "USDA Natural Resources Conservation Service AWDB SNOTEL"
+    },
+    {
+      "id": "noaa-aws-s3-nbm-hrrr",
+      "publisher": "NOAA / National Weather Service (NCEP) via AWS Open Data Dissemination",
+      "role": "deterministic_nwp_forecast",
+      "data": [
+        "NBM v4.2 ASNOW surface snowfall accumulation (2.5 km CONUS GRIB2)",
+        "HRRR ASNOW surface snowfall accumulation (3 km CONUS GRIB2)"
+      ],
+      "url": "https://www.noaa.gov/information-technology/open-data-dissemination",
+      "buckets": [
+        "s3://noaa-nbm-grib2-pds",
+        "s3://noaa-hrrr-bdp-pds"
+      ],
+      "license": "US Public Domain (17 U.S.C. 105)",
+      "redistributable": true,
+      "api_quota": "Zero-quota anonymous HTTP byte-range S3 access",
+      "attribution": "NOAA / National Weather Service (NCEP)"
+    },
+    {
+      "id": "dynamical-org-noaa-zarr",
+      "publisher": "NOAA / NCEP operational archives processed by dynamical.org",
+      "role": "ensemble_and_mesoscale_zarr",
+      "data": [
+        "GEFS 35-day 31-member ensemble (precipitation_surface, categorical_snow_surface, temperature_2m)",
+        "HRRR 48-hour (snowfall_surface)"
+      ],
+      "url": "https://data.dynamical.org/",
+      "zarr_stores": [
+        "https://data.dynamical.org/noaa/gefs/forecast-35-day/latest.zarr",
+        "https://data.dynamical.org/noaa/hrrr/forecast-48-hour/latest.zarr"
+      ],
+      "license": "US Public Domain (NOAA/NCEP federal weather data processed by dynamical.org)",
+      "redistributable": true,
+      "api_quota": "Zero-quota cloud-optimized Zarr v3 sharded HTTP byte-range access",
+      "attribution": "NOAA NWS NCEP operational data processed by dynamical.org"
+    }
+  ]
+}

@@ -1,0 +1,2358 @@
+{
+  "schema_version": "snowbench-leaderboard-0.3-public-domain",
+  "license": "US Public Domain (USDA NRCS SNOTEL + NOAA/NCEP via AWS S3 & Dynamical.org Zarr v3)",
+  "stations": 34,
+  "seasons": [
+    "2024",
+    "2025",
+    "2026"
+  ],
+  "total_forecast_rows": 193546,
+  "scored_rows": 159391,
+  "unscored_missing_obs_rows": 34155,
+  "leakage_control": "Strict chronological init_time ordering; target observations enter fitting history strictly after target_end <= init_time via min-heap.",
+  "overall": {
+    "gefs_31m_mean_raw": {
+      "regression": {
+        "n": 159391,
+        "mae_in": 2.1388,
+        "rmse_in": 4.5155,
+        "bias_in": 1.2387,
+        "within_2in_pct": 70.61
+      },
+      "big_storm_6in": {
+        "n": 14794,
+        "mae_in": 6.391,
+        "rmse_in": 9.1928,
+        "bias_in": 0.1801
+      },
+      "classification_3in": {
+        "n": 159391,
+        "tp": 20711,
+        "fp": 22134,
+        "fn": 8396,
+        "tn": 108150,
+        "csi": 0.4042,
+        "f1": 0.5757,
+        "pod": 0.7115,
+        "far": 0.5166
+      },
+      "classification_6in": {
+        "n": 159391,
+        "tp": 8422,
+        "fp": 12671,
+        "fn": 6372,
+        "tn": 131926,
+        "csi": 0.3066,
+        "f1": 0.4694,
+        "pod": 0.5693,
+        "far": 0.6007
+      },
+      "brier_6in": 0.1195
+    },
+    "gefs_31m_median_raw": {
+      "regression": {
+        "n": 159391,
+        "mae_in": 1.8151,
+        "rmse_in": 4.1946,
+        "bias_in": 0.6338,
+        "within_2in_pct": 75.45
+      },
+      "big_storm_6in": {
+        "n": 14794,
+        "mae_in": 6.6621,
+        "rmse_in": 9.2319,
+        "bias_in": -0.9099
+      },
+      "classification_3in": {
+        "n": 159391,
+        "tp": 17973,
+        "fp": 15270,
+        "fn": 11134,
+        "tn": 115014,
+        "csi": 0.405,
+        "f1": 0.5765,
+        "pod": 0.6175,
+        "far": 0.4593
+      },
+      "classification_6in": {
+        "n": 159391,
+        "tp": 7512,
+        "fp": 9420,
+        "fn": 7282,
+        "tn": 135177,
+        "csi": 0.3102,
+        "f1": 0.4736,
+        "pod": 0.5078,
+        "far": 0.5563
+      },
+      "brier_6in": 0.1048
+    },
+    "noaa_nbm_gefs_baseline": {
+      "regression": {
+        "n": 159391,
+        "mae_in": 2.1265,
+        "rmse_in": 4.5061,
+        "bias_in": 1.2062,
+        "within_2in_pct": 70.8
+      },
+      "big_storm_6in": {
+        "n": 14794,
+        "mae_in": 6.39,
+        "rmse_in": 9.1924,
+        "bias_in": 0.0929
+      },
+      "classification_3in": {
+        "n": 159391,
+        "tp": 20484,
+        "fp": 21811,
+        "fn": 8623,
+        "tn": 108473,
+        "csi": 0.4023,
+        "f1": 0.5738,
+        "pod": 0.7037,
+        "far": 0.5157
+      },
+      "classification_6in": {
+        "n": 159391,
+        "tp": 8377,
+        "fp": 12491,
+        "fn": 6417,
+        "tn": 132106,
+        "csi": 0.307,
+        "f1": 0.4698,
+        "pod": 0.5662,
+        "far": 0.5986
+      },
+      "brier_6in": 0.1186
+    },
+    "causal_sqrt_ridge_public": {
+      "regression": {
+        "n": 159391,
+        "mae_in": 1.2891,
+        "rmse_in": 2.7995,
+        "bias_in": -0.5449,
+        "within_2in_pct": 81.7
+      },
+      "big_storm_6in": {
+        "n": 14794,
+        "mae_in": 6.6172,
+        "rmse_in": 7.9938,
+        "bias_in": -6.0927
+      },
+      "classification_3in": {
+        "n": 159391,
+        "tp": 10928,
+        "fp": 4730,
+        "fn": 18179,
+        "tn": 125554,
+        "csi": 0.323,
+        "f1": 0.4882,
+        "pod": 0.3754,
+        "far": 0.3021
+      },
+      "classification_6in": {
+        "n": 159391,
+        "tp": 3463,
+        "fp": 1687,
+        "fn": 11331,
+        "tn": 142910,
+        "csi": 0.2101,
+        "f1": 0.3473,
+        "pod": 0.2341,
+        "far": 0.3276
+      },
+      "brier_6in": 0.0817
+    }
+  },
+  "by_window_hours": {
+    "24": {
+      "gefs_31m_mean_raw": {
+        "regression": {
+          "n": 58885,
+          "mae_in": 1.2006,
+          "rmse_in": 2.6042,
+          "bias_in": 0.6157,
+          "within_2in_pct": 82.24
+        },
+        "big_storm_6in": {
+          "n": 2508,
+          "mae_in": 5.3332,
+          "rmse_in": 6.9784,
+          "bias_in": -1.3252
+        },
+        "classification_3in": {
+          "n": 58885,
+          "tp": 3490,
+          "fp": 4793,
+          "fn": 2572,
+          "tn": 48030,
+          "csi": 0.3215,
+          "f1": 0.4866,
+          "pod": 0.5757,
+          "far": 0.5787
+        },
+        "classification_6in": {
+          "n": 58885,
+          "tp": 1094,
+          "fp": 2074,
+          "fn": 1414,
+          "tn": 54303,
+          "csi": 0.2388,
+          "f1": 0.3855,
+          "pod": 0.4362,
+          "far": 0.6547
+        },
+        "brier_6in": 0.0592
+      },
+      "gefs_31m_median_raw": {
+        "regression": {
+          "n": 58885,
+          "mae_in": 0.9737,
+          "rmse_in": 2.3996,
+          "bias_in": 0.2206,
+          "within_2in_pct": 85.6
+        },
+        "big_storm_6in": {
+          "n": 2508,
+          "mae_in": 5.7373,
+          "rmse_in": 7.2282,
+          "bias_in": -2.2034
+        },
+        "classification_3in": {
+          "n": 58885,
+          "tp": 2961,
+          "fp": 3118,
+          "fn": 3101,
+          "tn": 49705,
+          "csi": 0.3225,
+          "f1": 0.4878,
+          "pod": 0.4885,
+          "far": 0.5129
+        },
+        "classification_6in": {
+          "n": 58885,
+          "tp": 973,
+          "fp": 1507,
+          "fn": 1535,
+          "tn": 54870,
+          "csi": 0.2423,
+          "f1": 0.3901,
+          "pod": 0.388,
+          "far": 0.6077
+        },
+        "brier_6in": 0.0517
+      },
+      "noaa_nbm_gefs_baseline": {
+        "regression": {
+          "n": 58885,
+          "mae_in": 1.1814,
+          "rmse_in": 2.5832,
+          "bias_in": 0.5657,
+          "within_2in_pct": 82.54
+        },
+        "big_storm_6in": {
+          "n": 2508,
+          "mae_in": 5.3466,
+          "rmse_in": 6.9763,
+          "bias_in": -1.5441
+        },
+        "classification_3in": {
+          "n": 58885,
+          "tp": 3365,
+          "fp": 4592,
+          "fn": 2697,
+          "tn": 48231,
+          "csi": 0.3158,
+          "f1": 0.4801,
+          "pod": 0.5551,
+          "far": 0.5771
+        },
+        "classification_6in": {
+          "n": 58885,
+          "tp": 1088,
+          "fp": 1986,
+          "fn": 1420,
+          "tn": 54391,
+          "csi": 0.2421,
+          "f1": 0.3898,
+          "pod": 0.4338,
+          "far": 0.6461
+        },
+        "brier_6in": 0.0578
+      },
+      "causal_sqrt_ridge_public": {
+        "regression": {
+          "n": 58885,
+          "mae_in": 0.7339,
+          "rmse_in": 1.8267,
+          "bias_in": -0.3877,
+          "within_2in_pct": 89.77
+        },
+        "big_storm_6in": {
+          "n": 2508,
+          "mae_in": 6.444,
+          "rmse_in": 7.3131,
+          "bias_in": -6.2089
+        },
+        "classification_3in": {
+          "n": 58885,
+          "tp": 1202,
+          "fp": 513,
+          "fn": 4860,
+          "tn": 52310,
+          "csi": 0.1828,
+          "f1": 0.3091,
+          "pod": 0.1983,
+          "far": 0.2991
+        },
+        "classification_6in": {
+          "n": 58885,
+          "tp": 345,
+          "fp": 169,
+          "fn": 2163,
+          "tn": 56208,
+          "csi": 0.1289,
+          "f1": 0.2283,
+          "pod": 0.1376,
+          "far": 0.3288
+        },
+        "brier_6in": 0.0396
+      }
+    },
+    "48": {
+      "gefs_31m_mean_raw": {
+        "regression": {
+          "n": 52190,
+          "mae_in": 2.2092,
+          "rmse_in": 4.4644,
+          "bias_in": 1.2766,
+          "within_2in_pct": 69.0
+        },
+        "big_storm_6in": {
+          "n": 5024,
+          "mae_in": 6.1722,
+          "rmse_in": 8.7218,
+          "bias_in": 0.011
+        },
+        "classification_3in": {
+          "n": 52190,
+          "tp": 7081,
+          "fp": 7746,
+          "fn": 2891,
+          "tn": 34472,
+          "csi": 0.3997,
+          "f1": 0.5711,
+          "pod": 0.7101,
+          "far": 0.5224
+        },
+        "classification_6in": {
+          "n": 52190,
+          "tp": 2808,
+          "fp": 4378,
+          "fn": 2216,
+          "tn": 42788,
+          "csi": 0.2987,
+          "f1": 0.46,
+          "pod": 0.5589,
+          "far": 0.6092
+        },
+        "brier_6in": 0.1263
+      },
+      "gefs_31m_median_raw": {
+        "regression": {
+          "n": 52190,
+          "mae_in": 1.8773,
+          "rmse_in": 4.1494,
+          "bias_in": 0.6551,
+          "within_2in_pct": 74.17
+        },
+        "big_storm_6in": {
+          "n": 5024,
+          "mae_in": 6.4651,
+          "rmse_in": 8.8314,
+          "bias_in": -1.0275
+        },
+        "classification_3in": {
+          "n": 52190,
+          "tp": 6121,
+          "fp": 5387,
+          "fn": 3851,
+          "tn": 36831,
+          "csi": 0.3985,
+          "f1": 0.5699,
+          "pod": 0.6138,
+          "far": 0.4681
+        },
+        "classification_6in": {
+          "n": 52190,
+          "tp": 2507,
+          "fp": 3215,
+          "fn": 2517,
+          "tn": 43951,
+          "csi": 0.3043,
+          "f1": 0.4666,
+          "pod": 0.499,
+          "far": 0.5619
+        },
+        "brier_6in": 0.1098
+      },
+      "noaa_nbm_gefs_baseline": {
+        "regression": {
+          "n": 52190,
+          "mae_in": 2.1933,
+          "rmse_in": 4.4493,
+          "bias_in": 1.2341,
+          "within_2in_pct": 69.24
+        },
+        "big_storm_6in": {
+          "n": 5024,
+          "mae_in": 6.1624,
+          "rmse_in": 8.7213,
+          "bias_in": -0.1365
+        },
+        "classification_3in": {
+          "n": 52190,
+          "tp": 6979,
+          "fp": 7624,
+          "fn": 2993,
+          "tn": 34594,
+          "csi": 0.3966,
+          "f1": 0.568,
+          "pod": 0.6999,
+          "far": 0.5221
+        },
+        "classification_6in": {
+          "n": 52190,
+          "tp": 2769,
+          "fp": 4286,
+          "fn": 2255,
+          "tn": 42880,
+          "csi": 0.2974,
+          "f1": 0.4585,
+          "pod": 0.5512,
+          "far": 0.6075
+        },
+        "brier_6in": 0.1253
+      },
+      "causal_sqrt_ridge_public": {
+        "regression": {
+          "n": 52190,
+          "mae_in": 1.3338,
+          "rmse_in": 2.7992,
+          "bias_in": -0.5721,
+          "within_2in_pct": 81.08
+        },
+        "big_storm_6in": {
+          "n": 5024,
+          "mae_in": 6.5532,
+          "rmse_in": 7.8492,
+          "bias_in": -6.0715
+        },
+        "classification_3in": {
+          "n": 52190,
+          "tp": 3599,
+          "fp": 1495,
+          "fn": 6373,
+          "tn": 40723,
+          "csi": 0.3139,
+          "f1": 0.4778,
+          "pod": 0.3609,
+          "far": 0.2935
+        },
+        "classification_6in": {
+          "n": 52190,
+          "tp": 1051,
+          "fp": 519,
+          "fn": 3973,
+          "tn": 46647,
+          "csi": 0.1896,
+          "f1": 0.3188,
+          "pod": 0.2092,
+          "far": 0.3306
+        },
+        "brier_6in": 0.0861
+      }
+    },
+    "72": {
+      "gefs_31m_mean_raw": {
+        "regression": {
+          "n": 48316,
+          "mae_in": 3.2062,
+          "rmse_in": 6.1212,
+          "bias_in": 1.9568,
+          "within_2in_pct": 58.18
+        },
+        "big_storm_6in": {
+          "n": 7262,
+          "mae_in": 6.9077,
+          "rmse_in": 10.1347,
+          "bias_in": 0.817
+        },
+        "classification_3in": {
+          "n": 48316,
+          "tp": 10140,
+          "fp": 9595,
+          "fn": 2933,
+          "tn": 25648,
+          "csi": 0.4473,
+          "f1": 0.6181,
+          "pod": 0.7756,
+          "far": 0.4862
+        },
+        "classification_6in": {
+          "n": 48316,
+          "tp": 4520,
+          "fp": 6219,
+          "fn": 2742,
+          "tn": 34835,
+          "csi": 0.3353,
+          "f1": 0.5022,
+          "pod": 0.6224,
+          "far": 0.5791
+        },
+        "brier_6in": 0.1855
+      },
+      "gefs_31m_median_raw": {
+        "regression": {
+          "n": 48316,
+          "mae_in": 2.7734,
+          "rmse_in": 5.6946,
+          "bias_in": 1.1143,
+          "within_2in_pct": 64.48
+        },
+        "big_storm_6in": {
+          "n": 7262,
+          "mae_in": 7.1178,
+          "rmse_in": 10.0809,
+          "bias_in": -0.3818
+        },
+        "classification_3in": {
+          "n": 48316,
+          "tp": 8891,
+          "fp": 6765,
+          "fn": 4182,
+          "tn": 28478,
+          "csi": 0.4482,
+          "f1": 0.619,
+          "pod": 0.6801,
+          "far": 0.4321
+        },
+        "classification_6in": {
+          "n": 48316,
+          "tp": 4032,
+          "fp": 4698,
+          "fn": 3230,
+          "tn": 36356,
+          "csi": 0.3371,
+          "f1": 0.5043,
+          "pod": 0.5552,
+          "far": 0.5381
+        },
+        "brier_6in": 0.1641
+      },
+      "noaa_nbm_gefs_baseline": {
+        "regression": {
+          "n": 48316,
+          "mae_in": 3.2062,
+          "rmse_in": 6.1212,
+          "bias_in": 1.9568,
+          "within_2in_pct": 58.18
+        },
+        "big_storm_6in": {
+          "n": 7262,
+          "mae_in": 6.9077,
+          "rmse_in": 10.1347,
+          "bias_in": 0.817
+        },
+        "classification_3in": {
+          "n": 48316,
+          "tp": 10140,
+          "fp": 9595,
+          "fn": 2933,
+          "tn": 25648,
+          "csi": 0.4473,
+          "f1": 0.6181,
+          "pod": 0.7756,
+          "far": 0.4862
+        },
+        "classification_6in": {
+          "n": 48316,
+          "tp": 4520,
+          "fp": 6219,
+          "fn": 2742,
+          "tn": 34835,
+          "csi": 0.3353,
+          "f1": 0.5022,
+          "pod": 0.6224,
+          "far": 0.5791
+        },
+        "brier_6in": 0.1855
+      },
+      "causal_sqrt_ridge_public": {
+        "regression": {
+          "n": 48316,
+          "mae_in": 1.9174,
+          "rmse_in": 3.6503,
+          "bias_in": -0.707,
+          "within_2in_pct": 72.52
+        },
+        "big_storm_6in": {
+          "n": 7262,
+          "mae_in": 6.7213,
+          "rmse_in": 8.3118,
+          "bias_in": -6.0672
+        },
+        "classification_3in": {
+          "n": 48316,
+          "tp": 6127,
+          "fp": 2722,
+          "fn": 6946,
+          "tn": 32521,
+          "csi": 0.3879,
+          "f1": 0.559,
+          "pod": 0.4687,
+          "far": 0.3076
+        },
+        "classification_6in": {
+          "n": 48316,
+          "tp": 2067,
+          "fp": 999,
+          "fn": 5195,
+          "tn": 40055,
+          "csi": 0.2502,
+          "f1": 0.4003,
+          "pod": 0.2846,
+          "far": 0.3258
+        },
+        "brier_6in": 0.1282
+      }
+    }
+  },
+  "by_lead_days": {
+    "1": {
+      "gefs_31m_mean_raw": {
+        "regression": {
+          "n": 42379,
+          "mae_in": 1.8749,
+          "rmse_in": 4.6185,
+          "bias_in": 1.1751,
+          "within_2in_pct": 76.12
+        },
+        "big_storm_6in": {
+          "n": 3885,
+          "mae_in": 6.9587,
+          "rmse_in": 10.5703,
+          "bias_in": 2.9154
+        },
+        "classification_3in": {
+          "n": 42379,
+          "tp": 5978,
+          "fp": 4292,
+          "fn": 1695,
+          "tn": 30414,
+          "csi": 0.4996,
+          "f1": 0.6663,
+          "pod": 0.7791,
+          "far": 0.4179
+        },
+        "classification_6in": {
+          "n": 42379,
+          "tp": 2695,
+          "fp": 2984,
+          "fn": 1190,
+          "tn": 35510,
+          "csi": 0.3923,
+          "f1": 0.5636,
+          "pod": 0.6937,
+          "far": 0.5254
+        },
+        "brier_6in": 0.0985
+      },
+      "gefs_31m_median_raw": {
+        "regression": {
+          "n": 42379,
+          "mae_in": 1.7562,
+          "rmse_in": 4.4825,
+          "bias_in": 0.956,
+          "within_2in_pct": 77.59
+        },
+        "big_storm_6in": {
+          "n": 3885,
+          "mae_in": 6.9223,
+          "rmse_in": 10.4454,
+          "bias_in": 2.4602
+        },
+        "classification_3in": {
+          "n": 42379,
+          "tp": 5725,
+          "fp": 3694,
+          "fn": 1948,
+          "tn": 31012,
+          "csi": 0.5037,
+          "f1": 0.6699,
+          "pod": 0.7461,
+          "far": 0.3922
+        },
+        "classification_6in": {
+          "n": 42379,
+          "tp": 2610,
+          "fp": 2678,
+          "fn": 1275,
+          "tn": 35816,
+          "csi": 0.3977,
+          "f1": 0.5691,
+          "pod": 0.6718,
+          "far": 0.5064
+        },
+        "brier_6in": 0.0933
+      },
+      "noaa_nbm_gefs_baseline": {
+        "regression": {
+          "n": 42379,
+          "mae_in": 1.8467,
+          "rmse_in": 4.5955,
+          "bias_in": 1.0997,
+          "within_2in_pct": 76.53
+        },
+        "big_storm_6in": {
+          "n": 3885,
+          "mae_in": 6.9486,
+          "rmse_in": 10.571,
+          "bias_in": 2.675
+        },
+        "classification_3in": {
+          "n": 42379,
+          "tp": 5830,
+          "fp": 4097,
+          "fn": 1843,
+          "tn": 30609,
+          "csi": 0.4953,
+          "f1": 0.6625,
+          "pod": 0.7598,
+          "far": 0.4127
+        },
+        "classification_6in": {
+          "n": 42379,
+          "tp": 2648,
+          "fp": 2854,
+          "fn": 1237,
+          "tn": 35640,
+          "csi": 0.3929,
+          "f1": 0.5642,
+          "pod": 0.6816,
+          "far": 0.5187
+        },
+        "brier_6in": 0.0965
+      },
+      "causal_sqrt_ridge_public": {
+        "regression": {
+          "n": 42379,
+          "mae_in": 1.0896,
+          "rmse_in": 2.4321,
+          "bias_in": -0.4424,
+          "within_2in_pct": 83.93
+        },
+        "big_storm_6in": {
+          "n": 3885,
+          "mae_in": 5.5507,
+          "rmse_in": 6.8701,
+          "bias_in": -4.5646
+        },
+        "classification_3in": {
+          "n": 42379,
+          "tp": 3737,
+          "fp": 1106,
+          "fn": 3936,
+          "tn": 33600,
+          "csi": 0.4257,
+          "f1": 0.5972,
+          "pod": 0.487,
+          "far": 0.2284
+        },
+        "classification_6in": {
+          "n": 42379,
+          "tp": 1347,
+          "fp": 498,
+          "fn": 2538,
+          "tn": 37996,
+          "csi": 0.3073,
+          "f1": 0.4702,
+          "pod": 0.3467,
+          "far": 0.2699
+        },
+        "brier_6in": 0.0716
+      }
+    },
+    "3": {
+      "gefs_31m_mean_raw": {
+        "regression": {
+          "n": 39897,
+          "mae_in": 2.0086,
+          "rmse_in": 4.5436,
+          "bias_in": 1.1706,
+          "within_2in_pct": 73.2
+        },
+        "big_storm_6in": {
+          "n": 3671,
+          "mae_in": 6.6347,
+          "rmse_in": 9.8824,
+          "bias_in": 1.1047
+        },
+        "classification_3in": {
+          "n": 39897,
+          "tp": 5275,
+          "fp": 4859,
+          "fn": 1938,
+          "tn": 27825,
+          "csi": 0.437,
+          "f1": 0.6082,
+          "pod": 0.7313,
+          "far": 0.4795
+        },
+        "classification_6in": {
+          "n": 39897,
+          "tp": 2189,
+          "fp": 2870,
+          "fn": 1482,
+          "tn": 33356,
+          "csi": 0.3347,
+          "f1": 0.5015,
+          "pod": 0.5963,
+          "far": 0.5673
+        },
+        "brier_6in": 0.1091
+      },
+      "gefs_31m_median_raw": {
+        "regression": {
+          "n": 39897,
+          "mae_in": 1.769,
+          "rmse_in": 4.2501,
+          "bias_in": 0.7223,
+          "within_2in_pct": 76.62
+        },
+        "big_storm_6in": {
+          "n": 3671,
+          "mae_in": 6.7105,
+          "rmse_in": 9.6568,
+          "bias_in": 0.2414
+        },
+        "classification_3in": {
+          "n": 39897,
+          "tp": 4709,
+          "fp": 3637,
+          "fn": 2504,
+          "tn": 29047,
+          "csi": 0.434,
+          "f1": 0.6053,
+          "pod": 0.6528,
+          "far": 0.4358
+        },
+        "classification_6in": {
+          "n": 39897,
+          "tp": 2037,
+          "fp": 2301,
+          "fn": 1634,
+          "tn": 33925,
+          "csi": 0.3411,
+          "f1": 0.5087,
+          "pod": 0.5549,
+          "far": 0.5304
+        },
+        "brier_6in": 0.0986
+      },
+      "noaa_nbm_gefs_baseline": {
+        "regression": {
+          "n": 39897,
+          "mae_in": 1.9994,
+          "rmse_in": 4.5356,
+          "bias_in": 1.1445,
+          "within_2in_pct": 73.3
+        },
+        "big_storm_6in": {
+          "n": 3671,
+          "mae_in": 6.6328,
+          "rmse_in": 9.8753,
+          "bias_in": 1.0404
+        },
+        "classification_3in": {
+          "n": 39897,
+          "tp": 5229,
+          "fp": 4796,
+          "fn": 1984,
+          "tn": 27888,
+          "csi": 0.4354,
+          "f1": 0.6067,
+          "pod": 0.7249,
+          "far": 0.4784
+        },
+        "classification_6in": {
+          "n": 39897,
+          "tp": 2188,
+          "fp": 2844,
+          "fn": 1483,
+          "tn": 33382,
+          "csi": 0.3358,
+          "f1": 0.5028,
+          "pod": 0.596,
+          "far": 0.5652
+        },
+        "brier_6in": 0.1085
+      },
+      "causal_sqrt_ridge_public": {
+        "regression": {
+          "n": 39897,
+          "mae_in": 1.2136,
+          "rmse_in": 2.6618,
+          "bias_in": -0.5478,
+          "within_2in_pct": 82.55
+        },
+        "big_storm_6in": {
+          "n": 3671,
+          "mae_in": 6.3624,
+          "rmse_in": 7.679,
+          "bias_in": -5.7315
+        },
+        "classification_3in": {
+          "n": 39897,
+          "tp": 2886,
+          "fp": 1052,
+          "fn": 4327,
+          "tn": 31632,
+          "csi": 0.3492,
+          "f1": 0.5176,
+          "pod": 0.4001,
+          "far": 0.2671
+        },
+        "classification_6in": {
+          "n": 39897,
+          "tp": 955,
+          "fp": 391,
+          "fn": 2716,
+          "tn": 35835,
+          "csi": 0.2351,
+          "f1": 0.3807,
+          "pod": 0.2601,
+          "far": 0.2905
+        },
+        "brier_6in": 0.0779
+      }
+    },
+    "5": {
+      "gefs_31m_mean_raw": {
+        "regression": {
+          "n": 39765,
+          "mae_in": 2.2005,
+          "rmse_in": 4.4268,
+          "bias_in": 1.2013,
+          "within_2in_pct": 69.11
+        },
+        "big_storm_6in": {
+          "n": 3686,
+          "mae_in": 6.0972,
+          "rmse_in": 8.3959,
+          "bias_in": -1.0971
+        },
+        "classification_3in": {
+          "n": 39765,
+          "tp": 4902,
+          "fp": 5930,
+          "fn": 2367,
+          "tn": 26566,
+          "csi": 0.3714,
+          "f1": 0.5416,
+          "pod": 0.6744,
+          "far": 0.5475
+        },
+        "classification_6in": {
+          "n": 39765,
+          "tp": 1888,
+          "fp": 3192,
+          "fn": 1798,
+          "tn": 32887,
+          "csi": 0.2745,
+          "f1": 0.4308,
+          "pod": 0.5122,
+          "far": 0.6283
+        },
+        "brier_6in": 0.1255
+      },
+      "gefs_31m_median_raw": {
+        "regression": {
+          "n": 39765,
+          "mae_in": 1.8146,
+          "rmse_in": 4.0533,
+          "bias_in": 0.4681,
+          "within_2in_pct": 74.86
+        },
+        "big_storm_6in": {
+          "n": 3686,
+          "mae_in": 6.4897,
+          "rmse_in": 8.5236,
+          "bias_in": -2.3944
+        },
+        "classification_3in": {
+          "n": 39765,
+          "tp": 4084,
+          "fp": 3860,
+          "fn": 3185,
+          "tn": 28636,
+          "csi": 0.367,
+          "f1": 0.5369,
+          "pod": 0.5618,
+          "far": 0.4859
+        },
+        "classification_6in": {
+          "n": 39765,
+          "tp": 1595,
+          "fp": 2201,
+          "fn": 2091,
+          "tn": 33878,
+          "csi": 0.2709,
+          "f1": 0.4264,
+          "pod": 0.4327,
+          "far": 0.5798
+        },
+        "brier_6in": 0.1079
+      },
+      "noaa_nbm_gefs_baseline": {
+        "regression": {
+          "n": 39765,
+          "mae_in": 2.1904,
+          "rmse_in": 4.4222,
+          "bias_in": 1.1779,
+          "within_2in_pct": 69.32
+        },
+        "big_storm_6in": {
+          "n": 3686,
+          "mae_in": 6.1055,
+          "rmse_in": 8.4012,
+          "bias_in": -1.1297
+        },
+        "classification_3in": {
+          "n": 39765,
+          "tp": 4869,
+          "fp": 5865,
+          "fn": 2400,
+          "tn": 26631,
+          "csi": 0.3707,
+          "f1": 0.5409,
+          "pod": 0.6698,
+          "far": 0.5464
+        },
+        "classification_6in": {
+          "n": 39765,
+          "tp": 1891,
+          "fp": 3168,
+          "fn": 1795,
+          "tn": 32911,
+          "csi": 0.2759,
+          "f1": 0.4325,
+          "pod": 0.513,
+          "far": 0.6262
+        },
+        "brier_6in": 0.1248
+      },
+      "causal_sqrt_ridge_public": {
+        "regression": {
+          "n": 39765,
+          "mae_in": 1.3659,
+          "rmse_in": 2.9513,
+          "bias_in": -0.609,
+          "within_2in_pct": 80.9
+        },
+        "big_storm_6in": {
+          "n": 3686,
+          "mae_in": 7.0996,
+          "rmse_in": 8.4382,
+          "bias_in": -6.8002
+        },
+        "classification_3in": {
+          "n": 39765,
+          "tp": 2332,
+          "fp": 1179,
+          "fn": 4937,
+          "tn": 31317,
+          "csi": 0.276,
+          "f1": 0.4327,
+          "pod": 0.3208,
+          "far": 0.3358
+        },
+        "classification_6in": {
+          "n": 39765,
+          "tp": 675,
+          "fp": 386,
+          "fn": 3011,
+          "tn": 35693,
+          "csi": 0.1658,
+          "f1": 0.2844,
+          "pod": 0.1831,
+          "far": 0.3638
+        },
+        "brier_6in": 0.0854
+      }
+    },
+    "7": {
+      "gefs_31m_mean_raw": {
+        "regression": {
+          "n": 37350,
+          "mae_in": 2.5117,
+          "rmse_in": 4.4602,
+          "bias_in": 1.4232,
+          "within_2in_pct": 63.22
+        },
+        "big_storm_6in": {
+          "n": 3552,
+          "mae_in": 5.8231,
+          "rmse_in": 7.4621,
+          "bias_in": -2.4418
+        },
+        "classification_3in": {
+          "n": 37350,
+          "tp": 4556,
+          "fp": 7053,
+          "fn": 2396,
+          "tn": 23345,
+          "csi": 0.3253,
+          "f1": 0.4909,
+          "pod": 0.6554,
+          "far": 0.6075
+        },
+        "classification_6in": {
+          "n": 37350,
+          "tp": 1650,
+          "fp": 3625,
+          "fn": 1902,
+          "tn": 30173,
+          "csi": 0.2299,
+          "f1": 0.3739,
+          "pod": 0.4645,
+          "far": 0.6872
+        },
+        "brier_6in": 0.148
+      },
+      "gefs_31m_median_raw": {
+        "regression": {
+          "n": 37350,
+          "mae_in": 1.9319,
+          "rmse_in": 3.937,
+          "bias_in": 0.3501,
+          "within_2in_pct": 72.42
+        },
+        "big_storm_6in": {
+          "n": 3552,
+          "mae_in": 6.5064,
+          "rmse_in": 7.9921,
+          "bias_in": -4.2453
+        },
+        "classification_3in": {
+          "n": 37350,
+          "tp": 3455,
+          "fp": 4079,
+          "fn": 3497,
+          "tn": 26319,
+          "csi": 0.3132,
+          "f1": 0.477,
+          "pod": 0.497,
+          "far": 0.5414
+        },
+        "classification_6in": {
+          "n": 37350,
+          "tp": 1270,
+          "fp": 2240,
+          "fn": 2282,
+          "tn": 31558,
+          "csi": 0.2193,
+          "f1": 0.3597,
+          "pod": 0.3575,
+          "far": 0.6382
+        },
+        "brier_6in": 0.1211
+      },
+      "noaa_nbm_gefs_baseline": {
+        "regression": {
+          "n": 37350,
+          "mae_in": 2.5117,
+          "rmse_in": 4.4602,
+          "bias_in": 1.4232,
+          "within_2in_pct": 63.22
+        },
+        "big_storm_6in": {
+          "n": 3552,
+          "mae_in": 5.8231,
+          "rmse_in": 7.4621,
+          "bias_in": -2.4418
+        },
+        "classification_3in": {
+          "n": 37350,
+          "tp": 4556,
+          "fp": 7053,
+          "fn": 2396,
+          "tn": 23345,
+          "csi": 0.3253,
+          "f1": 0.4909,
+          "pod": 0.6554,
+          "far": 0.6075
+        },
+        "classification_6in": {
+          "n": 37350,
+          "tp": 1650,
+          "fp": 3625,
+          "fn": 1902,
+          "tn": 30173,
+          "csi": 0.2299,
+          "f1": 0.3739,
+          "pod": 0.4645,
+          "far": 0.6872
+        },
+        "brier_6in": 0.148
+      },
+      "causal_sqrt_ridge_public": {
+        "regression": {
+          "n": 37350,
+          "mae_in": 1.5142,
+          "rmse_in": 3.1452,
+          "bias_in": -0.5897,
+          "within_2in_pct": 79.1
+        },
+        "big_storm_6in": {
+          "n": 3552,
+          "mae_in": 7.5464,
+          "rmse_in": 8.9272,
+          "bias_in": -7.403
+        },
+        "classification_3in": {
+          "n": 37350,
+          "tp": 1973,
+          "fp": 1393,
+          "fn": 4979,
+          "tn": 29005,
+          "csi": 0.2364,
+          "f1": 0.3824,
+          "pod": 0.2838,
+          "far": 0.4138
+        },
+        "classification_6in": {
+          "n": 37350,
+          "tp": 486,
+          "fp": 412,
+          "fn": 3066,
+          "tn": 33386,
+          "csi": 0.1226,
+          "f1": 0.2184,
+          "pod": 0.1368,
+          "far": 0.4588
+        },
+        "brier_6in": 0.0931
+      }
+    }
+  },
+  "by_season": {
+    "2024": {
+      "gefs_31m_mean_raw": {
+        "regression": {
+          "n": 17693,
+          "mae_in": 2.2266,
+          "rmse_in": 4.8447,
+          "bias_in": 1.1002,
+          "within_2in_pct": 70.17
+        },
+        "big_storm_6in": {
+          "n": 1913,
+          "mae_in": 5.4356,
+          "rmse_in": 7.3059,
+          "bias_in": -1.0313
+        },
+        "classification_3in": {
+          "n": 17693,
+          "tp": 2854,
+          "fp": 2189,
+          "fn": 1277,
+          "tn": 11373,
+          "csi": 0.4516,
+          "f1": 0.6222,
+          "pod": 0.6909,
+          "far": 0.4341
+        },
+        "classification_6in": {
+          "n": 17693,
+          "tp": 1015,
+          "fp": 1526,
+          "fn": 898,
+          "tn": 14254,
+          "csi": 0.2951,
+          "f1": 0.4558,
+          "pod": 0.5306,
+          "far": 0.6006
+        },
+        "brier_6in": 0.137
+      },
+      "gefs_31m_median_raw": {
+        "regression": {
+          "n": 17693,
+          "mae_in": 1.9669,
+          "rmse_in": 4.5216,
+          "bias_in": 0.4594,
+          "within_2in_pct": 73.32
+        },
+        "big_storm_6in": {
+          "n": 1913,
+          "mae_in": 5.7744,
+          "rmse_in": 7.4657,
+          "bias_in": -2.115
+        },
+        "classification_3in": {
+          "n": 17693,
+          "tp": 2419,
+          "fp": 1513,
+          "fn": 1712,
+          "tn": 12049,
+          "csi": 0.4286,
+          "f1": 0.6,
+          "pod": 0.5856,
+          "far": 0.3848
+        },
+        "classification_6in": {
+          "n": 17693,
+          "tp": 868,
+          "fp": 1177,
+          "fn": 1045,
+          "tn": 14603,
+          "csi": 0.2809,
+          "f1": 0.4386,
+          "pod": 0.4537,
+          "far": 0.5756
+        },
+        "brier_6in": 0.1256
+      },
+      "noaa_nbm_gefs_baseline": {
+        "regression": {
+          "n": 17693,
+          "mae_in": 2.2266,
+          "rmse_in": 4.8456,
+          "bias_in": 1.1011,
+          "within_2in_pct": 70.16
+        },
+        "big_storm_6in": {
+          "n": 1913,
+          "mae_in": 5.4301,
+          "rmse_in": 7.3005,
+          "bias_in": -1.0229
+        },
+        "classification_3in": {
+          "n": 17693,
+          "tp": 2853,
+          "fp": 2185,
+          "fn": 1278,
+          "tn": 11377,
+          "csi": 0.4517,
+          "f1": 0.6223,
+          "pod": 0.6906,
+          "far": 0.4337
+        },
+        "classification_6in": {
+          "n": 17693,
+          "tp": 1017,
+          "fp": 1530,
+          "fn": 896,
+          "tn": 14250,
+          "csi": 0.2954,
+          "f1": 0.4561,
+          "pod": 0.5316,
+          "far": 0.6007
+        },
+        "brier_6in": 0.1371
+      },
+      "causal_sqrt_ridge_public": {
+        "regression": {
+          "n": 17693,
+          "mae_in": 1.5815,
+          "rmse_in": 3.2259,
+          "bias_in": -0.3342,
+          "within_2in_pct": 76.61
+        },
+        "big_storm_6in": {
+          "n": 1913,
+          "mae_in": 6.3527,
+          "rmse_in": 7.7786,
+          "bias_in": -5.0007
+        },
+        "classification_3in": {
+          "n": 17693,
+          "tp": 1787,
+          "fp": 964,
+          "fn": 2344,
+          "tn": 12598,
+          "csi": 0.3507,
+          "f1": 0.5193,
+          "pod": 0.4326,
+          "far": 0.3504
+        },
+        "classification_6in": {
+          "n": 17693,
+          "tp": 366,
+          "fp": 427,
+          "fn": 1547,
+          "tn": 15353,
+          "csi": 0.1564,
+          "f1": 0.2705,
+          "pod": 0.1913,
+          "far": 0.5385
+        },
+        "brier_6in": 0.1116
+      }
+    },
+    "2025": {
+      "gefs_31m_mean_raw": {
+        "regression": {
+          "n": 62171,
+          "mae_in": 2.3317,
+          "rmse_in": 4.9138,
+          "bias_in": 1.4705,
+          "within_2in_pct": 68.75
+        },
+        "big_storm_6in": {
+          "n": 5935,
+          "mae_in": 6.9995,
+          "rmse_in": 10.4318,
+          "bias_in": 1.0753
+        },
+        "classification_3in": {
+          "n": 62171,
+          "tp": 8329,
+          "fp": 9424,
+          "fn": 3046,
+          "tn": 41372,
+          "csi": 0.4005,
+          "f1": 0.5719,
+          "pod": 0.7322,
+          "far": 0.5308
+        },
+        "classification_6in": {
+          "n": 62171,
+          "tp": 3470,
+          "fp": 5398,
+          "fn": 2465,
+          "tn": 50838,
+          "csi": 0.3062,
+          "f1": 0.4688,
+          "pod": 0.5847,
+          "far": 0.6087
+        },
+        "brier_6in": 0.1265
+      },
+      "gefs_31m_median_raw": {
+        "regression": {
+          "n": 62171,
+          "mae_in": 1.9662,
+          "rmse_in": 4.5706,
+          "bias_in": 0.8343,
+          "within_2in_pct": 74.17
+        },
+        "big_storm_6in": {
+          "n": 5935,
+          "mae_in": 7.1881,
+          "rmse_in": 10.352,
+          "bias_in": -0.0295
+        },
+        "classification_3in": {
+          "n": 62171,
+          "tp": 7316,
+          "fp": 6495,
+          "fn": 4059,
+          "tn": 44301,
+          "csi": 0.4094,
+          "f1": 0.581,
+          "pod": 0.6432,
+          "far": 0.4703
+        },
+        "classification_6in": {
+          "n": 62171,
+          "tp": 3131,
+          "fp": 4056,
+          "fn": 2804,
+          "tn": 52180,
+          "csi": 0.3134,
+          "f1": 0.4772,
+          "pod": 0.5275,
+          "far": 0.5644
+        },
+        "brier_6in": 0.1103
+      },
+      "noaa_nbm_gefs_baseline": {
+        "regression": {
+          "n": 62171,
+          "mae_in": 2.3317,
+          "rmse_in": 4.9138,
+          "bias_in": 1.4705,
+          "within_2in_pct": 68.75
+        },
+        "big_storm_6in": {
+          "n": 5935,
+          "mae_in": 6.9995,
+          "rmse_in": 10.4318,
+          "bias_in": 1.0753
+        },
+        "classification_3in": {
+          "n": 62171,
+          "tp": 8329,
+          "fp": 9424,
+          "fn": 3046,
+          "tn": 41372,
+          "csi": 0.4005,
+          "f1": 0.5719,
+          "pod": 0.7322,
+          "far": 0.5308
+        },
+        "classification_6in": {
+          "n": 62171,
+          "tp": 3470,
+          "fp": 5398,
+          "fn": 2465,
+          "tn": 50838,
+          "csi": 0.3062,
+          "f1": 0.4688,
+          "pod": 0.5847,
+          "far": 0.6087
+        },
+        "brier_6in": 0.1265
+      },
+      "causal_sqrt_ridge_public": {
+        "regression": {
+          "n": 62171,
+          "mae_in": 1.2951,
+          "rmse_in": 2.705,
+          "bias_in": -0.4457,
+          "within_2in_pct": 81.51
+        },
+        "big_storm_6in": {
+          "n": 5935,
+          "mae_in": 6.2914,
+          "rmse_in": 7.5966,
+          "bias_in": -5.7399
+        },
+        "classification_3in": {
+          "n": 62171,
+          "tp": 4916,
+          "fp": 2181,
+          "fn": 6459,
+          "tn": 48615,
+          "csi": 0.3626,
+          "f1": 0.5323,
+          "pod": 0.4322,
+          "far": 0.3073
+        },
+        "classification_6in": {
+          "n": 62171,
+          "tp": 1715,
+          "fp": 787,
+          "fn": 4220,
+          "tn": 55449,
+          "csi": 0.2551,
+          "f1": 0.4065,
+          "pod": 0.289,
+          "far": 0.3145
+        },
+        "brier_6in": 0.0805
+      }
+    },
+    "2026": {
+      "gefs_31m_mean_raw": {
+        "regression": {
+          "n": 79527,
+          "mae_in": 1.9685,
+          "rmse_in": 4.0948,
+          "bias_in": 1.0882,
+          "within_2in_pct": 72.17
+        },
+        "big_storm_6in": {
+          "n": 6946,
+          "mae_in": 6.1342,
+          "rmse_in": 8.5033,
+          "bias_in": -0.2511
+        },
+        "classification_3in": {
+          "n": 79527,
+          "tp": 9528,
+          "fp": 10521,
+          "fn": 4073,
+          "tn": 55405,
+          "csi": 0.395,
+          "f1": 0.5663,
+          "pod": 0.7005,
+          "far": 0.5248
+        },
+        "classification_6in": {
+          "n": 79527,
+          "tp": 3937,
+          "fp": 5747,
+          "fn": 3009,
+          "tn": 66834,
+          "csi": 0.3102,
+          "f1": 0.4735,
+          "pod": 0.5668,
+          "far": 0.5935
+        },
+        "brier_6in": 0.1101
+      },
+      "gefs_31m_median_raw": {
+        "regression": {
+          "n": 79527,
+          "mae_in": 1.6632,
+          "rmse_in": 3.7927,
+          "bias_in": 0.5159,
+          "within_2in_pct": 76.94
+        },
+        "big_storm_6in": {
+          "n": 6946,
+          "mae_in": 6.4572,
+          "rmse_in": 8.6377,
+          "bias_in": -1.3302
+        },
+        "classification_3in": {
+          "n": 79527,
+          "tp": 8238,
+          "fp": 7262,
+          "fn": 5363,
+          "tn": 58664,
+          "csi": 0.3949,
+          "f1": 0.5662,
+          "pod": 0.6057,
+          "far": 0.4685
+        },
+        "classification_6in": {
+          "n": 79527,
+          "tp": 3513,
+          "fp": 4187,
+          "fn": 3433,
+          "tn": 68394,
+          "csi": 0.3155,
+          "f1": 0.4797,
+          "pod": 0.5058,
+          "far": 0.5438
+        },
+        "brier_6in": 0.0958
+      },
+      "noaa_nbm_gefs_baseline": {
+        "regression": {
+          "n": 79527,
+          "mae_in": 1.9438,
+          "rmse_in": 4.0739,
+          "bias_in": 1.023,
+          "within_2in_pct": 72.55
+        },
+        "big_storm_6in": {
+          "n": 6946,
+          "mae_in": 6.1335,
+          "rmse_in": 8.5036,
+          "bias_in": -0.4392
+        },
+        "classification_3in": {
+          "n": 79527,
+          "tp": 9302,
+          "fp": 10202,
+          "fn": 4299,
+          "tn": 55724,
+          "csi": 0.3908,
+          "f1": 0.562,
+          "pod": 0.6839,
+          "far": 0.5231
+        },
+        "classification_6in": {
+          "n": 79527,
+          "tp": 3890,
+          "fp": 5563,
+          "fn": 3056,
+          "tn": 67018,
+          "csi": 0.311,
+          "f1": 0.4744,
+          "pod": 0.56,
+          "far": 0.5885
+        },
+        "brier_6in": 0.1084
+      },
+      "causal_sqrt_ridge_public": {
+        "regression": {
+          "n": 79527,
+          "mae_in": 1.2193,
+          "rmse_in": 2.7699,
+          "bias_in": -0.6693,
+          "within_2in_pct": 82.97
+        },
+        "big_storm_6in": {
+          "n": 6946,
+          "mae_in": 6.9684,
+          "rmse_in": 8.3743,
+          "bias_in": -6.6949
+        },
+        "classification_3in": {
+          "n": 79527,
+          "tp": 4225,
+          "fp": 1585,
+          "fn": 9376,
+          "tn": 64341,
+          "csi": 0.2782,
+          "f1": 0.4353,
+          "pod": 0.3106,
+          "far": 0.2728
+        },
+        "classification_6in": {
+          "n": 79527,
+          "tp": 1382,
+          "fp": 473,
+          "fn": 5564,
+          "tn": 72108,
+          "csi": 0.1863,
+          "f1": 0.3141,
+          "pod": 0.199,
+          "far": 0.255
+        },
+        "brier_6in": 0.0759
+      }
+    }
+  },
+  "by_quality_tier": {
+    "gold": {
+      "gefs_31m_mean_raw": {
+        "regression": {
+          "n": 94416,
+          "mae_in": 2.1048,
+          "rmse_in": 4.3606,
+          "bias_in": 1.1819,
+          "within_2in_pct": 69.85
+        },
+        "big_storm_6in": {
+          "n": 10387,
+          "mae_in": 6.1682,
+          "rmse_in": 8.9381,
+          "bias_in": 0.5636
+        },
+        "classification_3in": {
+          "n": 94416,
+          "tp": 14514,
+          "fp": 11993,
+          "fn": 5639,
+          "tn": 62270,
+          "csi": 0.4515,
+          "f1": 0.6221,
+          "pod": 0.7202,
+          "far": 0.4524
+        },
+        "classification_6in": {
+          "n": 94416,
+          "tp": 6038,
+          "fp": 7105,
+          "fn": 4349,
+          "tn": 76924,
+          "csi": 0.3452,
+          "f1": 0.5132,
+          "pod": 0.5813,
+          "far": 0.5406
+        },
+        "brier_6in": 0.1213
+      },
+      "gefs_31m_median_raw": {
+        "regression": {
+          "n": 94416,
+          "mae_in": 1.8147,
+          "rmse_in": 4.0892,
+          "bias_in": 0.5993,
+          "within_2in_pct": 74.08
+        },
+        "big_storm_6in": {
+          "n": 10387,
+          "mae_in": 6.4322,
+          "rmse_in": 8.9764,
+          "bias_in": -0.5141
+        },
+        "classification_3in": {
+          "n": 94416,
+          "tp": 12659,
+          "fp": 8263,
+          "fn": 7494,
+          "tn": 66000,
+          "csi": 0.4455,
+          "f1": 0.6164,
+          "pod": 0.6281,
+          "far": 0.3949
+        },
+        "classification_6in": {
+          "n": 94416,
+          "tp": 5414,
+          "fp": 5337,
+          "fn": 4973,
+          "tn": 78692,
+          "csi": 0.3443,
+          "f1": 0.5123,
+          "pod": 0.5212,
+          "far": 0.4964
+        },
+        "brier_6in": 0.1092
+      },
+      "noaa_nbm_gefs_baseline": {
+        "regression": {
+          "n": 94416,
+          "mae_in": 2.0883,
+          "rmse_in": 4.3491,
+          "bias_in": 1.1361,
+          "within_2in_pct": 70.1
+        },
+        "big_storm_6in": {
+          "n": 10387,
+          "mae_in": 6.1653,
+          "rmse_in": 8.9388,
+          "bias_in": 0.4547
+        },
+        "classification_3in": {
+          "n": 94416,
+          "tp": 14321,
+          "fp": 11732,
+          "fn": 5832,
+          "tn": 62531,
+          "csi": 0.4491,
+          "f1": 0.6199,
+          "pod": 0.7106,
+          "far": 0.4503
+        },
+        "classification_6in": {
+          "n": 94416,
+          "tp": 5999,
+          "fp": 6957,
+          "fn": 4388,
+          "tn": 77072,
+          "csi": 0.3459,
+          "f1": 0.514,
+          "pod": 0.5775,
+          "far": 0.537
+        },
+        "brier_6in": 0.1202
+      },
+      "causal_sqrt_ridge_public": {
+        "regression": {
+          "n": 94416,
+          "mae_in": 1.3405,
+          "rmse_in": 2.8818,
+          "bias_in": -0.6926,
+          "within_2in_pct": 80.1
+        },
+        "big_storm_6in": {
+          "n": 10387,
+          "mae_in": 6.434,
+          "rmse_in": 7.7422,
+          "bias_in": -5.9596
+        },
+        "classification_3in": {
+          "n": 94416,
+          "tp": 7591,
+          "fp": 2038,
+          "fn": 12562,
+          "tn": 72225,
+          "csi": 0.3421,
+          "f1": 0.5098,
+          "pod": 0.3767,
+          "far": 0.2117
+        },
+        "classification_6in": {
+          "n": 94416,
+          "tp": 2412,
+          "fp": 824,
+          "fn": 7975,
+          "tn": 83205,
+          "csi": 0.2151,
+          "f1": 0.3541,
+          "pod": 0.2322,
+          "far": 0.2546
+        },
+        "brier_6in": 0.0932
+      }
+    },
+    "silver": {
+      "gefs_31m_mean_raw": {
+        "regression": {
+          "n": 64243,
+          "mae_in": 2.165,
+          "rmse_in": 4.6943,
+          "bias_in": 1.3096,
+          "within_2in_pct": 71.89
+        },
+        "big_storm_6in": {
+          "n": 4379,
+          "mae_in": 6.9282,
+          "rmse_in": 9.7804,
+          "bias_in": -0.7129
+        },
+        "classification_3in": {
+          "n": 64243,
+          "tp": 6061,
+          "fp": 9949,
+          "fn": 2657,
+          "tn": 45576,
+          "csi": 0.3247,
+          "f1": 0.4902,
+          "pod": 0.6952,
+          "far": 0.6214
+        },
+        "classification_6in": {
+          "n": 64243,
+          "tp": 2377,
+          "fp": 5372,
+          "fn": 2002,
+          "tn": 54492,
+          "csi": 0.2438,
+          "f1": 0.392,
+          "pod": 0.5428,
+          "far": 0.6933
+        },
+        "brier_6in": 0.1148
+      },
+      "gefs_31m_median_raw": {
+        "regression": {
+          "n": 64243,
+          "mae_in": 1.7918,
+          "rmse_in": 4.3134,
+          "bias_in": 0.6803,
+          "within_2in_pct": 77.65
+        },
+        "big_storm_6in": {
+          "n": 4379,
+          "mae_in": 7.2143,
+          "rmse_in": 9.8204,
+          "bias_in": -1.8328
+        },
+        "classification_3in": {
+          "n": 64243,
+          "tp": 5213,
+          "fp": 6868,
+          "fn": 3505,
+          "tn": 48657,
+          "csi": 0.3345,
+          "f1": 0.5013,
+          "pod": 0.598,
+          "far": 0.5685
+        },
+        "classification_6in": {
+          "n": 64243,
+          "tp": 2096,
+          "fp": 3941,
+          "fn": 2283,
+          "tn": 55923,
+          "csi": 0.2519,
+          "f1": 0.4025,
+          "pod": 0.4786,
+          "far": 0.6528
+        },
+        "brier_6in": 0.0969
+      },
+      "noaa_nbm_gefs_baseline": {
+        "regression": {
+          "n": 64243,
+          "mae_in": 2.1587,
+          "rmse_in": 4.6877,
+          "bias_in": 1.2965,
+          "within_2in_pct": 72.0
+        },
+        "big_storm_6in": {
+          "n": 4379,
+          "mae_in": 6.9315,
+          "rmse_in": 9.7774,
+          "bias_in": -0.7491
+        },
+        "classification_3in": {
+          "n": 64243,
+          "tp": 6027,
+          "fp": 9887,
+          "fn": 2691,
+          "tn": 45638,
+          "csi": 0.3239,
+          "f1": 0.4894,
+          "pod": 0.6913,
+          "far": 0.6213
+        },
+        "classification_6in": {
+          "n": 64243,
+          "tp": 2371,
+          "fp": 5340,
+          "fn": 2008,
+          "tn": 54524,
+          "csi": 0.244,
+          "f1": 0.3922,
+          "pod": 0.5414,
+          "far": 0.6925
+        },
+        "brier_6in": 0.1144
+      },
+      "causal_sqrt_ridge_public": {
+        "regression": {
+          "n": 64243,
+          "mae_in": 1.2032,
+          "rmse_in": 2.6727,
+          "bias_in": -0.3241,
+          "within_2in_pct": 84.17
+        },
+        "big_storm_6in": {
+          "n": 4379,
+          "mae_in": 7.06,
+          "rmse_in": 8.5723,
+          "bias_in": -6.4163
+        },
+        "classification_3in": {
+          "n": 64243,
+          "tp": 3273,
+          "fp": 2599,
+          "fn": 5445,
+          "tn": 52926,
+          "csi": 0.2892,
+          "f1": 0.4487,
+          "pod": 0.3754,
+          "far": 0.4426
+        },
+        "classification_6in": {
+          "n": 64243,
+          "tp": 1050,
+          "fp": 817,
+          "fn": 3329,
+          "tn": 59047,
+          "csi": 0.2021,
+          "f1": 0.3362,
+          "pod": 0.2398,
+          "far": 0.4376
+        },
+        "brier_6in": 0.0645
+      }
+    },
+    "bronze": {
+      "gefs_31m_mean_raw": {
+        "regression": {
+          "n": 732,
+          "mae_in": 4.2254,
+          "rmse_in": 7.2867,
+          "bias_in": 2.3343,
+          "within_2in_pct": 56.83
+        },
+        "big_storm_6in": {
+          "n": 28,
+          "mae_in": 5.0362,
+          "rmse_in": 7.3575,
+          "bias_in": -2.4324
+        },
+        "classification_3in": {
+          "n": 732,
+          "tp": 136,
+          "fp": 192,
+          "fn": 100,
+          "tn": 304,
+          "csi": 0.3178,
+          "f1": 0.4823,
+          "pod": 0.5763,
+          "far": 0.5854
+        },
+        "classification_6in": {
+          "n": 732,
+          "tp": 7,
+          "fp": 194,
+          "fn": 21,
+          "tn": 510,
+          "csi": 0.0315,
+          "f1": 0.0611,
+          "pod": 0.25,
+          "far": 0.9652
+        },
+        "brier_6in": 0.2937
+      },
+      "gefs_31m_median_raw": {
+        "regression": {
+          "n": 732,
+          "mae_in": 3.9102,
+          "rmse_in": 6.4419,
+          "bias_in": 1.0058,
+          "within_2in_pct": 60.25
+        },
+        "big_storm_6in": {
+          "n": 28,
+          "mae_in": 5.5917,
+          "rmse_in": 7.6139,
+          "bias_in": -3.3897
+        },
+        "classification_3in": {
+          "n": 732,
+          "tp": 101,
+          "fp": 139,
+          "fn": 135,
+          "tn": 357,
+          "csi": 0.2693,
+          "f1": 0.4244,
+          "pod": 0.428,
+          "far": 0.5792
+        },
+        "classification_6in": {
+          "n": 732,
+          "tp": 2,
+          "fp": 142,
+          "fn": 26,
+          "tn": 562,
+          "csi": 0.0118,
+          "f1": 0.0233,
+          "pod": 0.0714,
+          "far": 0.9861
+        },
+        "brier_6in": 0.2295
+      },
+      "noaa_nbm_gefs_baseline": {
+        "regression": {
+          "n": 732,
+          "mae_in": 4.2254,
+          "rmse_in": 7.2867,
+          "bias_in": 2.3343,
+          "within_2in_pct": 56.83
+        },
+        "big_storm_6in": {
+          "n": 28,
+          "mae_in": 5.0362,
+          "rmse_in": 7.3575,
+          "bias_in": -2.4324
+        },
+        "classification_3in": {
+          "n": 732,
+          "tp": 136,
+          "fp": 192,
+          "fn": 100,
+          "tn": 304,
+          "csi": 0.3178,
+          "f1": 0.4823,
+          "pod": 0.5763,
+          "far": 0.5854
+        },
+        "classification_6in": {
+          "n": 732,
+          "tp": 7,
+          "fp": 194,
+          "fn": 21,
+          "tn": 510,
+          "csi": 0.0315,
+          "f1": 0.0611,
+          "pod": 0.25,
+          "far": 0.9652
+        },
+        "brier_6in": 0.2937
+      },
+      "causal_sqrt_ridge_public": {
+        "regression": {
+          "n": 732,
+          "mae_in": 2.1859,
+          "rmse_in": 2.9017,
+          "bias_in": -0.8571,
+          "within_2in_pct": 70.77
+        },
+        "big_storm_6in": {
+          "n": 28,
+          "mae_in": 5.2974,
+          "rmse_in": 5.8266,
+          "bias_in": -4.8602
+        },
+        "classification_3in": {
+          "n": 732,
+          "tp": 64,
+          "fp": 93,
+          "fn": 172,
+          "tn": 403,
+          "csi": 0.1945,
+          "f1": 0.3257,
+          "pod": 0.2712,
+          "far": 0.5924
+        },
+        "classification_6in": {
+          "n": 732,
+          "tp": 1,
+          "fp": 46,
+          "fn": 27,
+          "tn": 658,
+          "csi": 0.0135,
+          "f1": 0.0267,
+          "pod": 0.0357,
+          "far": 0.9787
+        },
+        "brier_6in": 0.0997
+      }
+    }
+  },
+  "paired_bootstrap_vs_gefs_mean": {
+    "n": 159391,
+    "clusters": 466,
+    "n_boot": 2000,
+    "baseline_mae_in": 2.1388,
+    "candidate_mae_in": 1.2891,
+    "mae_delta_in": -0.8498,
+    "mae_ci95_in": [
+      -0.9192,
+      -0.7832
+    ],
+    "mae_p_value": 0.0,
+    "baseline_rmse_in": 4.5155,
+    "candidate_rmse_in": 2.7995,
+    "rmse_delta_in": -1.7159,
+    "rmse_ci95_in": [
+      -1.9256,
+      -1.517
+    ],
+    "rmse_p_value": 0.0
+  },
+  "paired_bootstrap_vs_gefs_median": {
+    "n": 159391,
+    "clusters": 466,
+    "n_boot": 2000,
+    "baseline_mae_in": 1.8151,
+    "candidate_mae_in": 1.2891,
+    "mae_delta_in": -0.5261,
+    "mae_ci95_in": [
+      -0.5829,
+      -0.4723
+    ],
+    "mae_p_value": 0.0,
+    "baseline_rmse_in": 4.1946,
+    "candidate_rmse_in": 2.7995,
+    "rmse_delta_in": -1.3951,
+    "rmse_ci95_in": [
+      -1.5919,
+      -1.214
+    ],
+    "rmse_p_value": 0.0
+  },
+  "paired_bootstrap_vs_baseline": {
+    "n": 159391,
+    "clusters": 466,
+    "n_boot": 2000,
+    "baseline_mae_in": 2.1265,
+    "candidate_mae_in": 1.2891,
+    "mae_delta_in": -0.8374,
+    "mae_ci95_in": [
+      -0.9069,
+      -0.7729
+    ],
+    "mae_p_value": 0.0,
+    "baseline_rmse_in": 4.5061,
+    "candidate_rmse_in": 2.7995,
+    "rmse_delta_in": -1.7066,
+    "rmse_ci95_in": [
+      -1.916,
+      -1.5088
+    ],
+    "rmse_p_value": 0.0
+  },
+  "native_noaa_s3_nbm_subset": {
+    "rows": 9538,
+    "noaa_s3_nbm_raw": {
+      "regression": {
+        "n": 9538,
+        "mae_in": 1.0034,
+        "rmse_in": 2.2188,
+        "bias_in": 0.0358,
+        "within_2in_pct": 84.85
+      },
+      "big_storm_6in": {
+        "n": 567,
+        "mae_in": 5.1509,
+        "rmse_in": 6.8785,
+        "bias_in": -1.5185
+      },
+      "classification_3in": {
+        "n": 9538,
+        "tp": 653,
+        "fp": 387,
+        "fn": 663,
+        "tn": 7835,
+        "csi": 0.3834,
+        "f1": 0.5543,
+        "pod": 0.4962,
+        "far": 0.3721
+      },
+      "classification_6in": {
+        "n": 9538,
+        "tp": 281,
+        "fp": 174,
+        "fn": 286,
+        "tn": 8797,
+        "csi": 0.3792,
+        "f1": 0.5499,
+        "pod": 0.4956,
+        "far": 0.3824
+      },
+      "brier_6in": 0.0482
+    },
+    "gefs_31m_mean_raw": {
+      "regression": {
+        "n": 9538,
+        "mae_in": 1.2095,
+        "rmse_in": 2.5194,
+        "bias_in": 0.5797,
+        "within_2in_pct": 81.7
+      },
+      "big_storm_6in": {
+        "n": 567,
+        "mae_in": 5.1598,
+        "rmse_in": 6.8743,
+        "bias_in": 0.7854
+      },
+      "classification_3in": {
+        "n": 9538,
+        "tp": 879,
+        "fp": 706,
+        "fn": 437,
+        "tn": 7516,
+        "csi": 0.4347,
+        "f1": 0.606,
+        "pod": 0.6679,
+        "far": 0.4454
+      },
+      "classification_6in": {
+        "n": 9538,
+        "tp": 328,
+        "fp": 358,
+        "fn": 239,
+        "tn": 8613,
+        "csi": 0.3546,
+        "f1": 0.5235,
+        "pod": 0.5785,
+        "far": 0.5219
+      },
+      "brier_6in": 0.0626
+    },
+    "causal_sqrt_ridge_public": {
+      "regression": {
+        "n": 9538,
+        "mae_in": 0.8541,
+        "rmse_in": 1.8933,
+        "bias_in": -0.4427,
+        "within_2in_pct": 87.29
+      },
+      "big_storm_6in": {
+        "n": 567,
+        "mae_in": 5.2065,
+        "rmse_in": 6.1722,
+        "bias_in": -4.1325
+      },
+      "classification_3in": {
+        "n": 9538,
+        "tp": 437,
+        "fp": 113,
+        "fn": 879,
+        "tn": 8109,
+        "csi": 0.3058,
+        "f1": 0.4684,
+        "pod": 0.3321,
+        "far": 0.2055
+      },
+      "classification_6in": {
+        "n": 9538,
+        "tp": 189,
+        "fp": 56,
+        "fn": 378,
+        "tn": 8915,
+        "csi": 0.3034,
+        "f1": 0.4655,
+        "pod": 0.3333,
+        "far": 0.2286
+      },
+      "brier_6in": 0.0455
+    }
+  }
+}

@@ -1,178 +1,151 @@
-from datetime import datetime, timezone
-import hashlib
+"""Standalone unit and anti-leakage tests for the SnowBench public-domain package."""
+
+from __future__ import annotations
+
 import json
-import math
 from pathlib import Path
-import tempfile
-import unittest
+import struct
 
+import numpy as np
 import pandas as pd
+import pytest
+import zstandard
 
-from snowbench.curate import curate_noaa_rows
-from snowbench.groundtruth import clean_hourly, score_window
-from snowbench.noaa import latest_synoptic_init, nbm_lead_steps, parse_idx_range
-from snowbench.score import classification, regression, score_rows
-from snowbench.walk_forward import run
+from snowbench.baselines import evaluate_causal_baselines, load_jsonl, summarize_dataset
+from snowbench.cli import main as cli_main
+from snowbench.dynamical import (
+    compute_gefs_member_snow_in,
+    decode_blosc,
+    parse_shard_index,
+)
+from snowbench.groundtruth import clean_hourly, hampel, range_gate
+from snowbench.noaa import parse_idx_range
+from snowbench.score import classification, paired_bootstrap, regression
 
-ROOT = Path(__file__).resolve().parents[1]
-
-
-class GroundTruthTest(unittest.TestCase):
-    def test_depth_without_mass_is_flagged_and_not_counted(self):
-        idx = pd.date_range("2026-01-01", periods=72, freq="h")
-        df = pd.DataFrame(
-            {"snwd": [10.0] * 48 + [20.0] * 24, "wteq": [1.0] * 72, "tobs": [20.0] * 72},
-            index=idx,
-        )
-        cleaned, spikes = clean_hourly(df)
-        win = score_window(cleaned, spikes, idx[60], 24)
-        self.assertIn("depth_without_swe", win.flags)
-        self.assertEqual(win.snow_in, 0.0)
-
-    def test_missing_boundary_is_never_zero(self):
-        idx = pd.date_range("2026-01-01", periods=72, freq="h")
-        df = pd.DataFrame(
-            {"snwd": [10.0] * 72, "wteq": [1.0] * 72, "tobs": [20.0] * 72},
-            index=idx,
-        )
-        df.iloc[58:63, df.columns.get_loc("wteq")] = math.nan
-        cleaned, spikes = clean_hourly(df)
-        win = score_window(cleaned, spikes, idx[60], 24)
-        self.assertIn("missing_boundary", win.flags)
-        self.assertTrue(math.isnan(win.snow_in))
+ROOT = Path(__file__).resolve().parent.parent
 
 
-class ScoringAndWalkForwardTest(unittest.TestCase):
-    def test_regression_and_threshold_contingency(self):
-        self.assertEqual(regression([0, 3, 6], [1, 2, 9])["mae_in"], 1.6667)
-        result = classification([0, 3, 6], [1, 2, 9], 3)
-        self.assertEqual((result["tp"], result["fp"], result["fn"]), (1, 0, 1))
+def test_groundtruth_range_gate_and_hampel_reject_spikes_without_imputing_missing():
+    idx = pd.date_range("2026-01-01T00:00:00Z", periods=9, freq="h")
+    df = pd.DataFrame(
+        {
+            "snwd": [50.0, 50.0, 50.2, 50.1, 88.0, 50.2, 50.1, np.nan, 999.0],
+            "wteq": [15.0, 15.0, 15.0, 15.0, 15.0, 15.0, 15.0, 15.0, 15.0],
+            "tobs": [20.0] * 9,
+        },
+        index=idx,
+    )
+    gated = range_gate(df)
+    assert np.isnan(gated["snwd"].iloc[8])
+    cleaned, spikes = clean_hourly(df)
+    assert np.isnan(cleaned["snwd"].iloc[4])  # ultrasonic spike removed
+    assert np.isnan(cleaned["snwd"].iloc[7])  # original missing value stays NaN (never 0)
+    assert spikes.sum() >= 1
 
-    def test_missing_values_are_omitted(self):
-        result = score_rows(
-            [
-                {"observed_snow_in": 1, "predicted_nbm_in": None},
-                {"observed_snow_in": 2, "predicted_nbm_in": 3},
-            ]
-        )
-        self.assertEqual(result["models"]["nbm_in"]["regression"]["n"], 1)
 
-    def test_walk_forward_respects_target_end_causality(self):
-        rows = [
+def test_decode_blosc_zstd_and_parse_shard_index_roundtrip():
+    arr = np.arange(32, dtype="<f4")
+    raw = arr.tobytes()
+    # Build minimal valid 1-block Blosc1-zstd frame (unshuffled)
+    comp = zstandard.ZstdCompressor().compress(raw)
+    nbytes = len(raw)
+    blocksize = nbytes
+    header = struct.pack("<BBBBIII", 2, 5, 0x00, 4, nbytes, blocksize, 16 + 4 + 4 + len(comp))
+    offset_tbl = struct.pack("<I", 20)
+    block_hdr = struct.pack("<i", len(comp))
+    frame = header + offset_tbl + block_hdr + comp
+    decoded = np.frombuffer(decode_blosc(frame), dtype="<f4")
+    np.testing.assert_allclose(decoded, arr)
+
+    # Shard index test: (1, 1, 2, 1, 1) -> 2 inner chunks
+    entries = np.array([[0, 128], [128, 256]], dtype="<u8").tobytes() + b"\x00\x00\x00\x00"
+    parsed = parse_shard_index(entries, (1, 1, 2, 1, 1))
+    assert parsed.shape == (1, 1, 2, 1, 1, 2)
+    assert int(parsed[0, 0, 1, 0, 0, 0]) == 128
+    assert int(parsed[0, 0, 1, 0, 0, 1]) == 256
+
+
+def test_gefs_member_snow_preserves_nan_members_and_computes_slr():
+    # 2 members, 2 steps of 10800s (3h)
+    dt = np.array([10800.0, 10800.0])
+    pr = np.array([[0.0005, 0.0005], [0.0005, np.nan]])  # mm/s
+    cat = np.array([[1.0, 1.0], [1.0, 1.0]])
+    t2 = np.array([[-5.0, -5.0], [-5.0, -5.0]])
+    out = compute_gefs_member_snow_in(pr, cat, t2, dt)
+    assert np.isfinite(out[0]) and out[0] > 0.0
+    assert np.isnan(out[1])
+
+
+def test_noaa_parse_idx_range_exact_match():
+    lines = [
+        "1:0:d=2026011000:ASNOW:surface:0-6 hour acc fcst:",
+        "2:1024:d=2026011000:ASNOW:surface:6-12 hour acc fcst:",
+        "3:2500:d=2026011000:APCP:surface:0-6 hour acc fcst:",
+    ]
+    assert parse_idx_range(lines, "20260110", "00", 0, 6) == (0, 1024)
+    assert parse_idx_range(lines, "20260110", "00", 6, 12) == (1024, 2500)
+    with pytest.raises(ValueError):
+        parse_idx_range(lines, "20260110", "00", 12, 18)
+
+
+def test_causal_baselines_strictly_forbid_future_lookahead():
+    # Build two chronological sets where late observations are radically altered.
+    # Predictions for early rows MUST remain bit-for-bit identical.
+    base_rows = []
+    for day in range(1, 50):
+        base_rows.append(
             {
-                "window_start": f"2026-01-{day:02d}T13:00:00Z",
-                "target_end": f"2026-01-{day + 1:02d}T13:00:00Z",
-                "lead_hours": 19,
-                "window_hours": 24,
-                "station_id": f"s{day}",
+                "station_id": "766:UT:SNTL",
                 "region": "UT",
-                "observed_snow_in": 10.0,
-                "predicted_nbm_in": 5.0,
+                "elevation_m": 2795.0,
+                "window_start": f"2026-01-{day:02d}T12:00:00Z" if day <= 31 else f"2026-02-{day - 31:02d}T12:00:00Z",
+                "window_hours": 24,
+                "lead_days": 1,
+                "forecast_coverage": "dynamical_gefs_31m",
+                "predicted_gefs_mean_in": 4.0 + (day % 5),
+                "predicted_gefs_p50_in": 3.5 + (day % 5),
+                "gefs_spread_in": 1.5,
+                "gefs_iqr_in": 2.0,
+                "gefs_prob_ge6": 0.4,
+                "observed_snow_in": 3.0 + (day % 4),
+                "qc_flags": [],
             }
-            for day in range(1, 24)
-        ]
-        result = run(rows, baseline_field="predicted_nbm_in", min_history=20)
-        self.assertEqual(result["models"]["nbm_in"]["regression"]["mae_in"], 5.0)
-        self.assertLess(result["models"]["walk_forward_in"]["regression"]["mae_in"], 5.0)
+        )
+    altered = [dict(r) for r in base_rows]
+    # Perturb only the last 5 future observations
+    for r in altered[-5:]:
+        r["observed_snow_in"] = 99.0
+
+    pred_a = evaluate_causal_baselines(base_rows)
+    pred_b = evaluate_causal_baselines(altered)
+    for ra, rb in zip(pred_a[:-5], pred_b[:-5]):
+        assert ra["predicted_causal_ridge_in"] == rb["predicted_causal_ridge_in"]
 
 
-class NoaaAndCurationTest(unittest.TestCase):
-    def test_parse_idx_range_and_synoptic_planning(self):
-        lines = [
-            "10:1000:d=2026122706:APCP:surface:30-36 hour acc fcst:",
-            "11:2000:d=2026122706:ASNOW:surface:30-36 hour acc fcst:",
-            "12:3500:d=2026122706:TMP:2 m above ground:36 hour fcst:",
-        ]
-        self.assertEqual(parse_idx_range(lines, "20261227", "06", 30, 36), (2000, 3500))
-        self.assertEqual(parse_idx_range(lines[:2], "20261227", "06", 30, 36), (2000, None))
-        issued = datetime(2026, 12, 27, 13, 5, tzinfo=timezone.utc)
-        init = latest_synoptic_init(issued, min_lag_hours=2)
-        self.assertEqual(init, datetime(2026, 12, 27, 6, 0, tzinfo=timezone.utc))
-        plans = nbm_lead_steps(init, issued)
-        self.assertEqual([p["lead_days"] for p in plans], [1, 3, 5, 7])
-        self.assertEqual(plans[0]["steps_24h"], [36, 42, 48, 54])
-
-    def test_curate_noaa_rows_public_domain(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            awdb_dir = root / "awdb"
-            noaa_dir = root / "noaa"
-            awdb_dir.mkdir()
-            noaa_dir.mkdir()
-            idx = pd.date_range("2026-12-14 00:00", periods=96, freq="h")
-            snwd = [{"date": ts.strftime("%Y-%m-%d %H:%M"), "value": 20.0 + (4.0 if i >= 45 else 0.0)} for i, ts in enumerate(idx)]
-            wteq = [{"date": ts.strftime("%Y-%m-%d %H:%M"), "value": 5.0 + (0.4 if i >= 45 else 0.0)} for i, ts in enumerate(idx)]
-            tobs = [{"date": ts.strftime("%Y-%m-%d %H:%M"), "value": 22.0} for ts in idx]
-            (awdb_dir / "766_UT_SNTL.json").write_text(
-                json.dumps(
-                    [
-                        {
-                            "stationTriplet": "766:UT:SNTL",
-                            "data": [
-                                {"stationElement": {"elementCode": "SNWD"}, "values": snwd},
-                                {"stationElement": {"elementCode": "WTEQ"}, "values": wteq},
-                                {"stationElement": {"elementCode": "TOBS"}, "values": tobs},
-                            ],
-                        }
-                    ]
-                )
-            )
-            for model, val in (("nbm", 4.25), ("hrrr", 3.75)):
-                (noaa_dir / f"{model}-2026-12-15.json").write_text(
-                    json.dumps(
-                        {
-                            "init_time": "2026-12-14T18:00:00+00:00",
-                            "model": model,
-                            "window_start": "2026-12-15T13:00:00+00:00",
-                            "window_hours": 24,
-                            "snow_in": {"766:UT:SNTL": val},
-                        }
-                    )
-                )
-            stations = [
-                {
-                    "stationTriplet": "766:UT:SNTL",
-                    "name": "Snowbird",
-                    "networkCode": "SNTL",
-                    "stateCode": "UT",
-                    "latitude": 40.56,
-                    "longitude": -111.66,
-                    "elevation": 9170,
-                    "dataTimeZone": -7,
-                }
-            ]
-            rows = curate_noaa_rows(stations, awdb_dir, noaa_dir)
-            self.assertEqual(len(rows), 1)
-            self.assertEqual(rows[0]["predicted_nbm_in"], 4.25)
-            self.assertEqual(rows[0]["predicted_hrrr_in"], 3.75)
+def test_scoring_and_paired_bootstrap_skip_missing_observations():
+    rows = [
+        {"window_start": "2026-01-01T12:00:00Z", "observed_snow_in": 6.0, "a": 10.0, "b": 6.5},
+        {"window_start": "2026-01-02T12:00:00Z", "observed_snow_in": None, "a": 12.0, "b": 0.0},
+        {"window_start": "2026-01-03T12:00:00Z", "observed_snow_in": 8.0, "a": 13.0, "b": 7.5},
+        {"window_start": "2026-01-04T12:00:00Z", "observed_snow_in": 0.0, "a": 3.0, "b": 0.2},
+    ]
+    reg = regression([r["observed_snow_in"] for r in rows], [r["b"] for r in rows])
+    assert reg["n"] == 3
+    cls = classification([r["observed_snow_in"] for r in rows], [r["b"] for r in rows], 6.0)
+    assert cls["tp"] == 2 and cls["fp"] == 0 and cls["fn"] == 0
+    boot = paired_bootstrap(rows, "a", "b", n_boot=200, seed=7)
+    assert boot["n"] == 3
+    assert boot["mae_delta_in"] < 0
 
 
-class BundledDatasetIntegrityTest(unittest.TestCase):
-    def test_manifest_checksums_and_strict_public_domain_purity(self):
-        manifest = json.loads((ROOT / "manifest.json").read_text())
-        schema = json.loads((ROOT / "schema.json").read_text())
-        allowed_keys = set(schema["properties"].keys())
-        required_keys = set(schema["required"])
-
-        for rel_path, meta in manifest["files"].items():
-            path = ROOT / rel_path
-            self.assertTrue(path.exists(), f"Missing {rel_path}")
-            self.assertEqual(path.stat().st_size, meta["bytes"])
-            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), meta["sha256"])
-
-        raw_jsonl = (ROOT / "data" / "snowbench-v0.1-noaa.jsonl").read_text()
-        self.assertNotIn("open-meteo", raw_jsonl.lower())
-        rows = [json.loads(line) for line in raw_jsonl.splitlines() if line.strip()]
-        self.assertEqual(len(rows), manifest["row_count"])
-        for row in rows:
-            self.assertTrue(required_keys.issubset(row.keys()))
-            self.assertTrue(set(row.keys()).issubset(allowed_keys))
-            self.assertEqual(row["schema_version"], "snowbench-0.1")
-            self.assertTrue(row["qc_ok"])
-            self.assertLess(row["init_time"], row["window_start"])
-            self.assertIn("Public Domain", row["provenance"]["license"]["observation"])
-            self.assertIn("Public Domain", row["provenance"]["license"]["forecast"])
-
-
-if __name__ == "__main__":
-    unittest.main()
+def test_bundled_sample_dataset_and_license_audit_pass():
+    sample = ROOT / "data" / "sample-public-domain.jsonl"
+    stations = json.loads((ROOT / "data" / "stations.json").read_text(encoding="utf-8"))
+    assert len(stations) == 34
+    rows = load_jsonl(sample)
+    assert len(rows) == 120
+    assert cli_main(["verify-license", str(sample)]) == 0
+    assert cli_main(["score", str(sample)]) == 0
+    summary = summarize_dataset(rows, n_boot=100)
+    assert summary["scored_rows"] == 120
+    assert summary["overall"]["gefs_31m_mean_raw"]["regression"]["n"] == 120
